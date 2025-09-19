@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>مشغل القنوات</title>
+  <link href="https://vjs.zencdn.net/7.21.0/video-js.css" rel="stylesheet" />
+  <style>
+    body { font-family: Arial, sans-serif; background: #000; color: #fff; text-align: center; }
+    select { margin: 20px; padding: 10px; font-size: 16px; }
+    video { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+  <h1>مشغل بين سبورت</h1>
+  
+  <select id="channelSelect">
+    <option value="http://1789-181.123091763.it.com/live/527418_.m3u8?session=wOWGN8wtwPGJP5QNYbsYfU_hmwM-_b7IwTC2WN-TLb-L7EHBt02uMBh0Y7xY3KzaPEr_SoTMfjGE0VcZb7nRY5RuK8dM9U7z&location=local">بين سبورت ١</option>
+    <option value="http://176.119.29.14/01ed3a36-03b2-4f64-9dfa-dea3df61b611.m3u8?md5=9pXEPDEq2Xhq3ObRLz_tpw&expires=1756851973">بين سبورت ٢</option>
+    <option value="http://1789-181.123091763.it.com/live/162154_.m3u8?session=TOGICkm4qRicJpjwFvFwIZzCVerAP8dw65JCcqakgwThnlu55GmECX2ra1Z01qqUMsFtU1eY2D4N7fSwI2ANCTMkUEzM1c1S&location=local">بين سبورت ٣</option>
+  </select>
+  
+  <video id="my-video" class="video-js vjs-default-skin" controls preload="auto" width="640" height="360">
+    <source src="http://1789-181.123091763.it.com/live/527418_.m3u8?session=wOWGN8wtwPGJP5QNYbsYfU_hmwM-_b7IwTC2WN-TLb-L7EHBt02uMBh0Y7xY3KzaPEr_SoTMfjGE0VcZb7nRY5RuK8dM9U7z&location=local" type="application/x-mpegURL">
+  </video>
+
+  <script src="https://vjs.zencdn.net/7.21.0/video.min.js"></script>
+  <script>
+    const select = document.getElementById('channelSelect');
+    const player = videojs('my-video');
+
+    select.addEventListener('change', function() {
+      const url = this.value;
+      player.src({ type: 'application/x-mpegURL', src: url });
+      player.play();
+    });
+  </script>
+</body>
+</html>
